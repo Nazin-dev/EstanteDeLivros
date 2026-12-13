@@ -17,6 +17,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ data class LivroFormScreenUiState(
     val erroTitulo: String? = null,
     val erroAutor: String? = null,
     val erroPaginas: String? = null,
+    val salvo: Boolean = false,
 )
 
 @Composable
@@ -40,8 +42,13 @@ fun LivroFormScreen(
     viewModel: LivroFormScreenViewModel,
     modifier: Modifier = Modifier,
     onVoltarClick: () -> Unit = {},
+    onSalvo: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(uiState.salvo) {
+        if (uiState.salvo) onSalvo()
+    }
 
     LivroFormScreen(
         titulo = uiState.titulo,

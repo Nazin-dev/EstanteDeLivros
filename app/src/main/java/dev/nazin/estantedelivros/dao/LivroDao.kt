@@ -29,5 +29,16 @@ class LivroDao {
                 lista.map { if (it.id == livro.id) it.copy(lido = !it.lido) else it }
             }
         }
+
+        fun adicionar(
+            titulo: String,
+            autor: String,
+            paginas: Int,
+        ) {
+            _livros.update { lista ->
+                val novoId = (lista.maxOfOrNull { it.id } ?: 0) + 1
+                lista + Livro(novoId, titulo, autor, paginas)
+            }
+        }
     }
 }

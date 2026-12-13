@@ -20,6 +20,7 @@ class LivroFormActivity : ComponentActivity() {
                 LivroFormScreen(
                     viewModel = viewModel,
                     onVoltarClick = { finish() },
+                    onSalvo = { finish() },
                 )
             }
         }

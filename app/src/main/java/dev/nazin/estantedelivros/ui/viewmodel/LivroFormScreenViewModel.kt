@@ -1,6 +1,7 @@
 package dev.nazin.estantedelivros.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
+import dev.nazin.estantedelivros.dao.LivroDao
 import dev.nazin.estantedelivros.ui.screen.LivroFormScreenUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -60,8 +61,13 @@ class LivroFormScreenViewModel : ViewModel() {
             )
         }
 
-        if (erroTitulo == null && erroAutor == null && erroPaginas == null) {
-//            salvar o livro...
+        if (erroTitulo == null && erroAutor == null && erroPaginas == null && paginasNumero != null) {
+            LivroDao.adicionar(
+                titulo = estado.titulo.trim(),
+                autor = estado.autor.trim(),
+                paginas = paginasNumero,
+            )
+            _uiState.update { it.copy(salvo = true) }
         }
     }
 }
