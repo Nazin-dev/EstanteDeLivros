@@ -4,17 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import dev.nazin.estantedelivros.ui.screen.EstanteScreen
-import dev.nazin.estantedelivros.ui.screen.livrosExemplo
 import dev.nazin.estantedelivros.ui.theme.EstanteDeLivrosTheme
+import dev.nazin.estantedelivros.ui.viewmodel.EstanteScreenViewModel
 
 class MainActivity : ComponentActivity() {
+    private val viewModel by viewModels<EstanteScreenViewModel>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             EstanteDeLivrosTheme {
-                EstanteScreen(livrosExemplo)
+                EstanteScreen(viewModel = viewModel)
             }
         }
     }

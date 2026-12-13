@@ -17,6 +17,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -24,6 +26,24 @@ import dev.nazin.estantedelivros.model.Livro
 import dev.nazin.estantedelivros.ui.component.LivroCard
 import dev.nazin.estantedelivros.ui.component.ResumoCard
 import dev.nazin.estantedelivros.ui.theme.EstanteDeLivrosTheme
+import dev.nazin.estantedelivros.ui.viewmodel.EstanteScreenViewModel
+
+data class EstanteScreenUiState(
+    val livros: List<Livro> = emptyList(),
+)
+
+@Composable
+fun EstanteScreen(
+    viewModel: EstanteScreenViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    EstanteScreen(
+        livros = uiState.livros,
+        modifier = modifier,
+    )
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,7 +66,10 @@ fun EstanteScreen(
         modifier = modifier.fillMaxSize(),
     ) { innerPadding ->
         Column(
-            modifier = Modifier.padding(innerPadding).padding(16.dp),
+            modifier =
+                Modifier
+                    .padding(innerPadding)
+                    .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ResumoCard(lidos = 2, total = 5, paginasLidas = 640)
