@@ -26,4 +26,8 @@ class EstanteScreenViewModel : ViewModel() {
     fun excluir(livro: Livro) {
         LivroDao.excluir(livro)
     }
+
+    fun marcarLido(livro: Livro) {
+        LivroDao.marcarLido(livro)
+    }
 }

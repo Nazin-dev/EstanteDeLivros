@@ -42,6 +42,7 @@ fun EstanteScreen(
     EstanteScreen(
         livros = uiState.livros,
         onExcluir = { livro -> viewModel.excluir(livro) },
+        onLido = { livro -> viewModel.marcarLido(livro) },
         modifier = modifier,
     )
 }
@@ -52,6 +53,7 @@ fun EstanteScreen(
     livros: List<Livro>,
     modifier: Modifier = Modifier,
     onExcluir: (Livro) -> Unit = {},
+    onLido: (Livro) -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -89,6 +91,7 @@ fun EstanteScreen(
                     LivroCard(
                         livro = livro,
                         onExcluirClick = { onExcluir(livro) },
+                        onLidoChange = { onLido(livro) },
                     )
                 }
             }

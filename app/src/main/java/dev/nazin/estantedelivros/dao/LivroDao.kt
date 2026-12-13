@@ -23,5 +23,11 @@ class LivroDao {
         fun excluir(livro: Livro) {
             _livros.update { lista -> lista.filter { it.id != livro.id } }
         }
+
+        fun marcarLido(livro: Livro) {
+            _livros.update { lista ->
+                lista.map { if (it.id == livro.id) it.copy(lido = !it.lido) else it }
+            }
+        }
     }
 }
