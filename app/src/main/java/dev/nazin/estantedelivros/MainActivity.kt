@@ -1,5 +1,6 @@
 package dev.nazin.estantedelivros
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,7 +18,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             EstanteDeLivrosTheme {
-                EstanteScreen(viewModel = viewModel)
+                EstanteScreen(
+                    viewModel = viewModel,
+                    onAdicionarClick = {
+                        startActivity(Intent(this, LivroFormActivity::class.java))
+                    },
+                )
             }
         }
     }

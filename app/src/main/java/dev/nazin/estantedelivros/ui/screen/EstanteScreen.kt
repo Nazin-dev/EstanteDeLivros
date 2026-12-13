@@ -41,6 +41,7 @@ data class EstanteScreenUiState(
 fun EstanteScreen(
     viewModel: EstanteScreenViewModel,
     modifier: Modifier = Modifier,
+    onAdicionarClick: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -53,6 +54,7 @@ fun EstanteScreen(
         onExcluir = { livro -> viewModel.excluir(livro) },
         onLido = { livro -> viewModel.marcarLido(livro) },
         onBuscaChange = { texto -> viewModel.onBuscaChange(texto) },
+        onAdicionarClick = onAdicionarClick,
         modifier = modifier,
     )
 }
@@ -69,13 +71,14 @@ fun EstanteScreen(
     onExcluir: (Livro) -> Unit = {},
     onLido: (Livro) -> Unit = {},
     onBuscaChange: (String) -> Unit = {},
+    onAdicionarClick: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("Minha Estante") })
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = {}) {
+            FloatingActionButton(onClick = onAdicionarClick) {
                 Icon(
                     Icons.Default.Add,
                     contentDescription = "Adicionar livro",
