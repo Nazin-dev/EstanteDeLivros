@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import dev.nazin.estantedelivros.model.Livro
 import dev.nazin.estantedelivros.ui.component.LivroCard
 import dev.nazin.estantedelivros.ui.theme.EstanteDeLivrosTheme
 
@@ -28,7 +29,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             EstanteDeLivrosTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LivroCard(modifier = Modifier.padding(innerPadding))
+                    LivroCard(
+                        modifier = Modifier.padding(innerPadding),
+                        livro = Livro(1, "Dom Casmurro", "Machado de Assis", 256)
+                    )
                 }
             }
         }

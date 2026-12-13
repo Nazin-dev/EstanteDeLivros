@@ -21,9 +21,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.nazin.estantedelivros.model.Livro
 
 @Composable
-fun LivroCard(modifier: Modifier = Modifier) {
+fun LivroCard(
+    livro: Livro,
+    modifier: Modifier = Modifier,
+    onLidoChange: (Boolean) -> Unit = {},
+    onExcluirClick: () -> Unit = {},
+) {
     Card {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -32,7 +38,7 @@ fun LivroCard(modifier: Modifier = Modifier) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Dom Casmurro",
+                    text = livro.titulo,
                     style =
                         TextStyle(
                             color = Color.Black,
@@ -41,7 +47,7 @@ fun LivroCard(modifier: Modifier = Modifier) {
                         ),
                 )
                 Text(
-                    text = "Machado de Assis",
+                    text = livro.autor,
                     style =
                         TextStyle(
                             color = Color.Gray,
@@ -49,15 +55,24 @@ fun LivroCard(modifier: Modifier = Modifier) {
                             fontWeight = FontWeight.Bold,
                         ),
                 )
+                Text(
+                    text = livro.paginas.toString() + " paginas",
+                    style =
+                        TextStyle(
+                            color = Color.Gray,
+                            fontSize = 8.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                )
             }
             Checkbox(
                 checked = false,
-                onCheckedChange = {},
+                onCheckedChange = onLidoChange,
             )
-            IconButton(onClick = {}) {
+            IconButton(onClick = onExcluirClick) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Excluir Livro"
+                    contentDescription = "Excluir Livro",
                 )
             }
         }
@@ -67,5 +82,5 @@ fun LivroCard(modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun LivroCardPreview() {
-    LivroCard()
+    LivroCard(livro = Livro(1, "Dom Casmurro", "Machado de Assis", 256))
 }
