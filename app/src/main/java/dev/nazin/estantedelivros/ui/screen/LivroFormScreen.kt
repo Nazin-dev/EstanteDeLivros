@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -17,17 +18,52 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.nazin.estantedelivros.ui.theme.EstanteDeLivrosTheme
+import dev.nazin.estantedelivros.ui.viewmodel.LivroFormScreenViewModel
+
+data class LivroFormScreenUiState(
+    val titulo: String = "",
+    val autor: String = "",
+    val paginas: String = "",
+)
+
+@Composable
+fun LivroFormScreen(
+    viewModel: LivroFormScreenViewModel,
+    modifier: Modifier = Modifier,
+    onVoltarClick: () -> Unit = {},
+) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    LivroFormScreen(
+        titulo = uiState.titulo,
+        autor = uiState.autor,
+        paginas = uiState.paginas,
+        onTituloChange = { titulo -> viewModel.onTituloChange(titulo) },
+        onAutorChange = { autor -> viewModel.onAutorChange(autor) },
+        onPaginasChange = { paginas -> viewModel.onPaginasChange(paginas) },
+        onVoltarClick = onVoltarClick,
+        modifier = modifier,
+    )
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LivroFormScreen(
-    onVoltarClick: () -> Unit = {},
+    titulo: String,
+    autor: String,
+    paginas: String,
     modifier: Modifier = Modifier,
+    onTituloChange: (String) -> Unit = {},
+    onAutorChange: (String) -> Unit = {},
+    onPaginasChange: (String) -> Unit = {},
+    onVoltarClick: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -37,7 +73,7 @@ fun LivroFormScreen(
                     IconButton(onClick = onVoltarClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Voltar"
+                            contentDescription = "Voltar",
                         )
                     }
                 },
@@ -53,22 +89,22 @@ fun LivroFormScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             OutlinedTextField(
-                value = "",
-                onValueChange = {},
+                value = titulo,
+                onValueChange = onTituloChange,
                 label = { Text("Titulo") },
                 modifier = Modifier.fillMaxWidth(),
             )
 
             OutlinedTextField(
-                value = "",
-                onValueChange = {},
+                value = autor,
+                onValueChange = onAutorChange,
                 label = { Text("Autor") },
                 modifier = Modifier.fillMaxWidth(),
             )
 
             OutlinedTextField(
-                value = "",
-                onValueChange = {},
+                value = paginas,
+                onValueChange = onPaginasChange,
                 label = { Text("Páginas") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
@@ -88,6 +124,6 @@ fun LivroFormScreen(
 @Composable
 private fun LivroFormScreenPreview() {
     EstanteDeLivrosTheme {
-        LivroFormScreen()
+        LivroFormScreen("teste", "autor teste", "45")
     }
 }
