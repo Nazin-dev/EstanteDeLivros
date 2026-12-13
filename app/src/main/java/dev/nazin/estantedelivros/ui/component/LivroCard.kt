@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -30,7 +31,7 @@ fun LivroCard(
     onLidoChange: (Boolean) -> Unit = {},
     onExcluirClick: () -> Unit = {},
 ) {
-    Card {
+    Card(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -66,7 +67,7 @@ fun LivroCard(
                 )
             }
             Checkbox(
-                checked = false,
+                checked = livro.lido,
                 onCheckedChange = onLidoChange,
             )
             IconButton(onClick = onExcluirClick) {
