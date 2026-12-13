@@ -22,6 +22,7 @@ class EstanteScreenViewModel : ViewModel() {
                 _uiState.update {
                     it.copy(
                         livros = lista,
+                        livrosVisiveis = filtrar(lista, it.busca),
                         lidos = livrosLidos.size,
                         total = lista.size,
                         paginasLidas = livrosLidos.sumOf { livro -> livro.paginas },
@@ -37,5 +38,25 @@ class EstanteScreenViewModel : ViewModel() {
 
     fun marcarLido(livro: Livro) {
         LivroDao.marcarLido(livro)
+    }
+
+    private fun filtrar(
+        lista: List<Livro>,
+        busca: String,
+    ): List<Livro> {
+        if (busca.isBlank()) return lista
+        return lista.filter {
+            it.titulo.contains(busca, ignoreCase = true) ||
+                it.autor.contains(busca, ignoreCase = true)
+        }
+    }
+
+    fun onBuscaChange(texto: String) {
+        _uiState.update {
+            it.copy(
+                busca = texto,
+                livrosVisiveis = filtrar(it.livros, texto),
+            )
+        }
     }
 }

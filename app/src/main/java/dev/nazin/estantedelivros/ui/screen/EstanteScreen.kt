@@ -30,6 +30,8 @@ import dev.nazin.estantedelivros.ui.viewmodel.EstanteScreenViewModel
 
 data class EstanteScreenUiState(
     val livros: List<Livro> = emptyList(),
+    val livrosVisiveis: List<Livro> = emptyList(),
+    val busca: String = "",
     val lidos: Int = 0,
     val total: Int = 0,
     val paginasLidas: Int = 0,
@@ -43,12 +45,14 @@ fun EstanteScreen(
     val uiState by viewModel.uiState.collectAsState()
 
     EstanteScreen(
-        livros = uiState.livros,
+        livros = uiState.livrosVisiveis,
+        busca = uiState.busca,
         lidos = uiState.lidos,
         total = uiState.total,
         paginasLidas = uiState.paginasLidas,
         onExcluir = { livro -> viewModel.excluir(livro) },
         onLido = { livro -> viewModel.marcarLido(livro) },
+        onBuscaChange = { texto -> viewModel.onBuscaChange(texto) },
         modifier = modifier,
     )
 }
@@ -60,9 +64,11 @@ fun EstanteScreen(
     lidos: Int,
     total: Int,
     paginasLidas: Int,
+    busca: String,
     modifier: Modifier = Modifier,
     onExcluir: (Livro) -> Unit = {},
     onLido: (Livro) -> Unit = {},
+    onBuscaChange: (String) -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -87,8 +93,8 @@ fun EstanteScreen(
         ) {
             ResumoCard(lidos = lidos, total = total, paginasLidas = paginasLidas)
             OutlinedTextField(
-                value = "",
-                onValueChange = {},
+                value = busca,
+                onValueChange = onBuscaChange,
                 label = { Text("Buscar livro") },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -121,6 +127,6 @@ val livrosExemplo: List<Livro> =
 @Composable
 private fun EstanteScreenPreview() {
     EstanteDeLivrosTheme {
-        EstanteScreen(livrosExemplo, 2, 10, 640)
+        EstanteScreen(livrosExemplo, 2, 10, 640, "")
     }
 }
