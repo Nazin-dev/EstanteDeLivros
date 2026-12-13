@@ -41,6 +41,7 @@ fun EstanteScreen(
 
     EstanteScreen(
         livros = uiState.livros,
+        onExcluir = { livro -> viewModel.excluir(livro) },
         modifier = modifier,
     )
 }
@@ -50,6 +51,7 @@ fun EstanteScreen(
 fun EstanteScreen(
     livros: List<Livro>,
     modifier: Modifier = Modifier,
+    onExcluir: (Livro) -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -83,8 +85,11 @@ fun EstanteScreen(
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(livros) { livro ->
-                    LivroCard(livro = livro)
+                items(livros, key = { it.id }) { livro ->
+                    LivroCard(
+                        livro = livro,
+                        onExcluirClick = { onExcluir(livro) },
+                    )
                 }
             }
         }

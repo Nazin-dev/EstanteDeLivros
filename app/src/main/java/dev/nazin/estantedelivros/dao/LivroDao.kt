@@ -4,6 +4,7 @@ import dev.nazin.estantedelivros.model.Livro
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 class LivroDao {
     companion object {
@@ -18,5 +19,9 @@ class LivroDao {
                 ),
             )
         val livros: StateFlow<List<Livro>> = _livros.asStateFlow()
+
+        fun excluir(livro: Livro) {
+            _livros.update { lista -> lista.filter { it.id != livro.id } }
+        }
     }
 }

@@ -3,6 +3,7 @@ package dev.nazin.estantedelivros.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.nazin.estantedelivros.dao.LivroDao
+import dev.nazin.estantedelivros.model.Livro
 import dev.nazin.estantedelivros.ui.screen.EstanteScreenUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,5 +21,9 @@ class EstanteScreenViewModel : ViewModel() {
                 _uiState.update { it.copy(livros = lista) }
             }
         }
+    }
+
+    fun excluir(livro: Livro) {
+        LivroDao.excluir(livro)
     }
 }
