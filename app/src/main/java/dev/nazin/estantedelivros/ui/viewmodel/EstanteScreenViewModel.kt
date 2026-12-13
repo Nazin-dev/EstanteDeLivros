@@ -1,13 +1,24 @@
 package dev.nazin.estantedelivros.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dev.nazin.estantedelivros.dao.LivroDao
 import dev.nazin.estantedelivros.ui.screen.EstanteScreenUiState
-import dev.nazin.estantedelivros.ui.screen.livrosExemplo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 class EstanteScreenViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow(EstanteScreenUiState(livros = livrosExemplo))
+    private val _uiState = MutableStateFlow(EstanteScreenUiState())
     val uiState: StateFlow<EstanteScreenUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            LivroDao.livros.collect { lista ->
+                _uiState.update { it.copy(livros = lista) }
+            }
+        }
+    }
 }
