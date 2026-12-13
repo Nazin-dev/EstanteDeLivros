@@ -30,6 +30,9 @@ import dev.nazin.estantedelivros.ui.viewmodel.EstanteScreenViewModel
 
 data class EstanteScreenUiState(
     val livros: List<Livro> = emptyList(),
+    val lidos: Int = 0,
+    val total: Int = 0,
+    val paginasLidas: Int = 0,
 )
 
 @Composable
@@ -41,6 +44,9 @@ fun EstanteScreen(
 
     EstanteScreen(
         livros = uiState.livros,
+        lidos = uiState.lidos,
+        total = uiState.total,
+        paginasLidas = uiState.paginasLidas,
         onExcluir = { livro -> viewModel.excluir(livro) },
         onLido = { livro -> viewModel.marcarLido(livro) },
         modifier = modifier,
@@ -51,6 +57,9 @@ fun EstanteScreen(
 @Composable
 fun EstanteScreen(
     livros: List<Livro>,
+    lidos: Int,
+    total: Int,
+    paginasLidas: Int,
     modifier: Modifier = Modifier,
     onExcluir: (Livro) -> Unit = {},
     onLido: (Livro) -> Unit = {},
@@ -76,7 +85,7 @@ fun EstanteScreen(
                     .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ResumoCard(lidos = 2, total = 5, paginasLidas = 640)
+            ResumoCard(lidos = lidos, total = total, paginasLidas = paginasLidas)
             OutlinedTextField(
                 value = "",
                 onValueChange = {},
@@ -112,6 +121,6 @@ val livrosExemplo: List<Livro> =
 @Composable
 private fun EstanteScreenPreview() {
     EstanteDeLivrosTheme {
-        EstanteScreen(livrosExemplo)
+        EstanteScreen(livrosExemplo, 2, 10, 640)
     }
 }

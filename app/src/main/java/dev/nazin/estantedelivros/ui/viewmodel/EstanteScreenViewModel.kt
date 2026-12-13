@@ -18,7 +18,15 @@ class EstanteScreenViewModel : ViewModel() {
     init {
         viewModelScope.launch {
             LivroDao.livros.collect { lista ->
-                _uiState.update { it.copy(livros = lista) }
+                val livrosLidos = lista.filter { it.lido }
+                _uiState.update {
+                    it.copy(
+                        livros = lista,
+                        lidos = livrosLidos.size,
+                        total = lista.size,
+                        paginasLidas = livrosLidos.sumOf { livro -> livro.paginas },
+                    )
+                }
             }
         }
     }
