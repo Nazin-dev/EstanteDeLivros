@@ -14,19 +14,54 @@ class LivroFormScreenViewModel : ViewModel() {
 
     fun onTituloChange(titulo: String) {
         _uiState.update {
-            it.copy(titulo = titulo)
+            it.copy(
+                titulo = titulo,
+                erroTitulo = null,
+            )
         }
     }
 
     fun onAutorChange(autor: String) {
         _uiState.update {
-            it.copy(autor = autor)
+            it.copy(
+                autor = autor,
+                erroAutor = null,
+            )
         }
     }
 
     fun onPaginasChange(paginas: String) {
         _uiState.update {
-            it.copy(paginas = paginas)
+            it.copy(
+                paginas = paginas,
+                erroPaginas = null,
+            )
+        }
+    }
+
+    fun onSalvarClick() {
+        val estado = _uiState.value
+        val paginasNumero = estado.paginas.toIntOrNull()
+
+        val erroTitulo = if (estado.titulo.isBlank()) "Informe o título" else null
+        val erroAutor = if (estado.autor.isBlank()) "Informe o autor" else null
+        val erroPaginas =
+            when {
+                paginasNumero == null -> "Informe um número"
+                paginasNumero <= 0 -> "Informe um número maior que 0"
+                else -> null
+            }
+
+        _uiState.update {
+            it.copy(
+                erroTitulo = erroTitulo,
+                erroAutor = erroAutor,
+                erroPaginas = erroPaginas,
+            )
+        }
+
+        if (erroTitulo == null && erroAutor == null && erroPaginas == null) {
+//            salvar o livro...
         }
     }
 }
