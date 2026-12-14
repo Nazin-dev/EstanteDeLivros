@@ -1,6 +1,7 @@
 package dev.nazin.estantedelivros.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.nazin.estantedelivros.model.Livro
+import dev.nazin.estantedelivros.ui.component.EstanteVazia
 import dev.nazin.estantedelivros.ui.component.LivroCard
 import dev.nazin.estantedelivros.ui.component.ResumoCard
 import dev.nazin.estantedelivros.ui.theme.EstanteDeLivrosTheme
@@ -102,15 +104,19 @@ fun EstanteScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(livros, key = { it.id }) { livro ->
-                    LivroCard(
-                        livro = livro,
-                        onExcluirClick = { onExcluir(livro) },
-                        onLidoChange = { onLido(livro) },
-                    )
+            if (livros.isEmpty()) {
+                EstanteVazia()
+            } else {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(livros, key = { it.id }) { livro ->
+                        LivroCard(
+                            livro = livro,
+                            onExcluirClick = { onExcluir(livro) },
+                            onLidoChange = { onLido(livro) },
+                        )
+                    }
                 }
             }
         }
